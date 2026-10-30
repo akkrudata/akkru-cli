@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "akkru"
+dynamic = ["version"]
+description = "Command-line interface for AkkruData: financial statements, facts, metrics, insider and institutional holdings and corporate events from regulatory filings."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Homepage = "https://www.akkrudata.ai"
+Repository = "https://github.com/akkrudata/akkru-cli"
+
+[project.scripts]
+akkru = "akkru.main:main"
+
+[tool.hatch.version]
+path = "src/akkru/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/akkru"]
