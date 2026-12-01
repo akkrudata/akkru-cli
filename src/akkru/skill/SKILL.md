@@ -1,6 +1,6 @@
 ---
 name: akkrudata
-description: Retrieves company data from regulatory filings through the AkkruData MCP server, CLI or REST API - financial statements and footnotes as filed, named line items with their segment, product and region breakdowns, computed metrics with their formulas, insider trades (Form 4), initial holdings (Form 3), 13F institutional holdings and 8-K corporate events, with links back to the source filings. Covers SEC filers plus Korea, Japan, Europe and China A-shares. Use when the user asks about a public company's reported revenue, earnings, balance sheet, cash flow, segments, footnote disclosures, financial ratios, point-in-time backtests, insider buying or selling, fund holdings or company events, or mentions AkkruData.
+description: Retrieves company data from regulatory filings through the AkkruData MCP server, CLI or REST API - financial statements and footnotes as filed, named line items with their segment, product and region breakdowns, computed metrics with their formulas, insider trades (Form 4), initial holdings (Form 3), 13F institutional holdings, 13D/G major holders and 8-K corporate events, with links back to the source filings. Covers SEC filers plus Korea, Japan, Europe and China A-shares. Use when the user asks about a public company's reported revenue, earnings, balance sheet, cash flow, segments, footnote disclosures, financial ratios, point-in-time backtests, insider buying or selling, fund holdings, major shareholders or company events, or mentions AkkruData.
 metadata:
   version: "0.1.0"
 ---
@@ -24,7 +24,7 @@ AkkruData turns regulatory filings into data an agent can query and cite: statem
 
 ## Pick the tool
 
-The server has ten tools. Each takes `action` plus that action's parameters; its description lists the actions and their credits; its input schema lists every parameter with the actions that take it. Clients may prefix the names with the server name, for example `mcp__akkrudata__akkru_facts`.
+The server has eleven tools. Each takes `action` plus that action's parameters; its description lists the actions and their credits; its input schema lists every parameter with the actions that take it. Clients may prefix the names with the server name, for example `mcp__akkrudata__akkru_facts`.
 
 In the CLI each tool is a command: drop `akkru_` and write underscores as hyphens (`akkru_insider_transactions` is `akkru insider-transactions`), then the action; the parameters are the same, in `--json`.
 
@@ -42,7 +42,10 @@ In the CLI each tool is a command: drop `akkru_` and write underscores as hyphen
 | Initial holdings (Form 3) | `akkru_initial_holdings`, with the same actions |
 | A fund's 13F portfolio | `akkru_institutional_holdings` `managers` gives the CIK; `history` for its quarters, `portfolio` for one quarter |
 | Who holds a stock (13F) | `akkru_institutional_holdings` `holders` |
+| Who owns more than 5% of a company (13D/G) | `akkru_major_holders` `holders` |
+| A filer's 13D/G filings | `akkru_major_holders` `filers` gives the CIK; `stakes` for its filings |
 | 8-K events | `akkru_events` `list` or `search`, then `get`; Item codes from `types` |
+| A filing's MD&A or risk sections (SEC filings) | `akkru_filings` `sections` |
 | The filer's Excel workbook | `akkru_filings` `excel`, when the user asks for the file |
 
 Plans: metrics and events need the Starter plan or higher; screening across companies (the `search` action of `akkru_metrics`, `akkru_insider_transactions`, `akkru_initial_holdings`, `akkru_institutional_holdings` and `akkru_events`) and companies outside the US need Pro or higher.

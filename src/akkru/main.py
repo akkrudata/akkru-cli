@@ -45,7 +45,7 @@ REMOVE_PACKAGE = ("Remove the package with `pipx uninstall akkru`, `uv tool unin
 
 TOP_HELP = """\
 akkru: AkkruData from the command line. Financial statements, facts, metrics, insider and
-institutional holdings and corporate events from regulatory filings.
+institutional holdings, major holders (13D/G) and corporate events from regulatory filings.
 
 Usage:
   akkru <tool> <action> [--flag value ...] [--json JSON]
